@@ -14,6 +14,7 @@ public sealed record Need : IYamlConvertible
     /// The job to download artifacts from.
     /// </summary>
     public string? JobName { get; }
+
     /// <summary>
     /// Use `needs` to execute jobs out-of-order.
     /// </summary>

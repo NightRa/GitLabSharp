@@ -12,5 +12,7 @@ public sealed record ParallelConfig
     /// Use `parallel:matrix` to run a job multiple times in parallel in a single pipeline.
     /// </summary>
     [YamlMember(Alias = "matrix")]
-    public IReadOnlyList<IReadOnlyDictionary<string, ScalarOrSequence<string>>>? Matrix { get; init; }
+    public IReadOnlyList<
+        IReadOnlyDictionary<string, ScalarOrSequence<string>>
+    >? Matrix { get; init; }
 }

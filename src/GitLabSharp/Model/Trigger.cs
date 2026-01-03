@@ -71,13 +71,13 @@ public sealed record TriggerForwardConfig
 /// Use `trigger:include` to declare that a job is a "trigger job" which starts a child pipeline.
 /// </summary>
 [CollectionBuilder(typeof(TriggerInclude), "Create")]
-public sealed record TriggerInclude : IYamlConvertible
-    , IEnumerable<TriggerIncludeItem>
+public sealed record TriggerInclude : IYamlConvertible, IEnumerable<TriggerIncludeItem>
 {
     /// <summary>
     /// `trigger:include:local` for a path to a child pipeline configuration file.
     /// </summary>
     public string? LocalPath { get; }
+
     /// <summary>
     /// Use `trigger:include` to declare that a job is a "trigger job" which starts a child pipeline.
     /// </summary>
@@ -95,12 +95,14 @@ public sealed record TriggerInclude : IYamlConvertible
 
     public static implicit operator TriggerInclude(string localPath) => new(localPath);
 
-    public static implicit operator TriggerInclude(List<TriggerIncludeItem> items) => new((IReadOnlyList<TriggerIncludeItem>)items);
+    public static implicit operator TriggerInclude(List<TriggerIncludeItem> items) =>
+        new((IReadOnlyList<TriggerIncludeItem>)items);
 
-    public static implicit operator TriggerInclude(TriggerIncludeItem[] items) => new((IReadOnlyList<TriggerIncludeItem>)items);
+    public static implicit operator TriggerInclude(TriggerIncludeItem[] items) =>
+        new((IReadOnlyList<TriggerIncludeItem>)items);
 
-    public static TriggerInclude Create(ReadOnlySpan<TriggerIncludeItem> items)
-        => new((IReadOnlyList<TriggerIncludeItem>)items.ToArray());
+    public static TriggerInclude Create(ReadOnlySpan<TriggerIncludeItem> items) =>
+        new((IReadOnlyList<TriggerIncludeItem>)items.ToArray());
 
     public void Write(IEmitter emitter, ObjectSerializer serializer)
     {
@@ -184,5 +186,3 @@ public sealed record TriggerIncludeItem
     [YamlMember(Alias = "inputs")]
     public IReadOnlyDictionary<string, InputValue>? Inputs { get; init; }
 }
-
-

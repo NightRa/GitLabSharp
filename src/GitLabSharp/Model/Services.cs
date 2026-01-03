@@ -13,6 +13,7 @@ public sealed record Service : IYamlConvertible
     /// The name of the image, including the registry path if needed.
     /// </summary>
     public string? Name { get; }
+
     /// <summary>
     /// Use `services` to specify any additional Docker images that your scripts require to run successfully.
     /// </summary>

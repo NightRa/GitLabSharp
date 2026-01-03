@@ -19,12 +19,9 @@ public sealed class YamlGoldenTests
                 {
                     Stage = "build",
                     Script = ["echo hello world", "cl main.cpp"],
-                    Artifacts = new ()
-                    {
-                        Paths = ["main.exe"]
-                    }
-                }
-            }
+                    Artifacts = new() { Paths = ["main.exe"] },
+                },
+            },
         };
 
         AssertMatchesGolden(pipeline, "basic.yml");
@@ -35,11 +32,7 @@ public sealed class YamlGoldenTests
     {
         var pipeline = new Pipeline
         {
-            Default = new ()
-            {
-                Image = "ruby:3.0",
-                Retry = 2
-            },
+            Default = new() { Image = "ruby:3.0", Retry = 2 },
             Include =
             [
                 new() { Local = ".gitlab-ci.production.yml" },
@@ -47,16 +40,10 @@ public sealed class YamlGoldenTests
                 {
                     Project = "my-group/my-project",
                     File = ["/templates/.builds.yml", "/templates/.tests.yml"],
-                    Ref = "main"
-                }
+                    Ref = "main",
+                },
             ],
-            Jobs =
-            {
-                ["rspec"] = new Job
-                {
-                    Script = "bundle exec rspec"
-                }
-            }
+            Jobs = { ["rspec"] = new Job { Script = "bundle exec rspec" } },
         };
 
         AssertMatchesGolden(pipeline, "includes-and-defaults.yml");
@@ -67,37 +54,29 @@ public sealed class YamlGoldenTests
     {
         var pipeline = new Pipeline
         {
-            Variables = new ()
-            {
-                ["PROJECT1_PIPELINE_NAME"] = "Default pipeline name"
-            },
-            Workflow = new ()
+            Variables = new() { ["PROJECT1_PIPELINE_NAME"] = "Default pipeline name" },
+            Workflow = new()
             {
                 Name = "$PROJECT1_PIPELINE_NAME",
                 Rules =
                 [
-                    new ()
+                    new()
                     {
                         If = "$CI_MERGE_REQUEST_LABELS =~ /pipeline:run-in-ruby3/",
-                        Variables = new ()
-                        {
-                            ["PROJECT1_PIPELINE_NAME"] = "Ruby 3 pipeline"
-                        }
+                        Variables = new() { ["PROJECT1_PIPELINE_NAME"] = "Ruby 3 pipeline" },
                     },
-                    new ()
+                    new()
                     {
                         If = "$CI_PIPELINE_SOURCE == merge_request_event",
-                        Variables = new ()
+                        Variables = new()
                         {
-                            ["PROJECT1_PIPELINE_NAME"] = "MR pipeline: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
-                        }
+                            ["PROJECT1_PIPELINE_NAME"] =
+                                "MR pipeline: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME",
+                        },
                     },
-                    new ()
-                    {
-                        If = "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
-                    }
-                ]
-            }
+                    new() { If = "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH" },
+                ],
+            },
         };
 
         AssertMatchesGolden(pipeline, "workflow-rules.yml");
@@ -110,20 +89,16 @@ public sealed class YamlGoldenTests
         {
             Spec = new()
             {
-                Inputs = new()
-                {
-                    ["environment"] = new(),
-                    ["job-stage"] = new()
-                }
+                Inputs = new() { ["environment"] = new(), ["job-stage"] = new() },
             },
             Jobs =
             {
                 ["scan-website"] = new Job
                 {
                     Stage = "$[[ inputs.job-stage ]]",
-                    Script = "./scan-website $[[ inputs.environment ]]"
-                }
-            }
+                    Script = "./scan-website $[[ inputs.environment ]]",
+                },
+            },
         };
 
         AssertMatchesGolden(pipeline, "spec-header.yml");
@@ -146,34 +121,19 @@ public sealed class YamlGoldenTests
                         Kubernetes = new()
                         {
                             Agent = "path/to/agent/project:agent-name",
-                            ManagedResources = new()
-                            {
-                                Enabled = false
-                            },
+                            ManagedResources = new() { Enabled = false },
                             Dashboard = new()
                             {
                                 Namespace = "my-namespace",
-                                FluxResourcePath = "helm.toolkit.fluxcd.io/v2/namespaces/flux-system/helmreleases/helm-release-resource"
-                            }
-                        }
+                                FluxResourcePath =
+                                    "helm.toolkit.fluxcd.io/v2/namespaces/flux-system/helmreleases/helm-release-resource",
+                            },
+                        },
                     },
-                    Needs =
-                    [
-                        new NeedConfig
-                        {
-                            Job = "build",
-                            Artifacts = true
-                        }
-                    ],
-                    Rules =
-                    [
-                        new ()
-                        {
-                            If = "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
-                        }
-                    ]
-                }
-            }
+                    Needs = [new NeedConfig { Job = "build", Artifacts = true }],
+                    Rules = [new() { If = "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH" }],
+                },
+            },
         };
 
         AssertMatchesGolden(pipeline, "advanced-job.yml");

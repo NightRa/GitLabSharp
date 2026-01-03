@@ -11,17 +11,18 @@ namespace GitLabSharp;
 /// Use `include` to include external YAML files in your CI/CD configuration.
 /// </summary>
 [CollectionBuilder(typeof(IncludeValue), "Create")]
-public sealed record IncludeValue : IYamlConvertible
-    , IEnumerable<IncludeItem>
+public sealed record IncludeValue : IYamlConvertible, IEnumerable<IncludeItem>
 {
     /// <summary>
     /// Use `include:local` to include a file that is in the same repository and branch as the configuration file containing the `include` keyword.
     /// </summary>
     public string? LocalPath { get; }
+
     /// <summary>
     /// Use `include` to include external YAML files in your CI/CD configuration.
     /// </summary>
     public IncludeItem? Item { get; }
+
     /// <summary>
     /// Use `include` to include external YAML files in your CI/CD configuration.
     /// </summary>
@@ -46,12 +47,14 @@ public sealed record IncludeValue : IYamlConvertible
 
     public static implicit operator IncludeValue(IncludeItem item) => new(item);
 
-    public static implicit operator IncludeValue(List<IncludeItem> items) => new((IReadOnlyList<IncludeItem>)items);
+    public static implicit operator IncludeValue(List<IncludeItem> items) =>
+        new((IReadOnlyList<IncludeItem>)items);
 
-    public static implicit operator IncludeValue(IncludeItem[] items) => new((IReadOnlyList<IncludeItem>)items);
+    public static implicit operator IncludeValue(IncludeItem[] items) =>
+        new((IReadOnlyList<IncludeItem>)items);
 
-    public static IncludeValue Create(ReadOnlySpan<IncludeItem> items)
-        => new((IReadOnlyList<IncludeItem>)items.ToArray());
+    public static IncludeValue Create(ReadOnlySpan<IncludeItem> items) =>
+        new((IReadOnlyList<IncludeItem>)items.ToArray());
 
     public void Write(IEmitter emitter, ObjectSerializer serializer)
     {
@@ -188,5 +191,3 @@ public sealed record IncludeRule
     [YamlMember(Alias = "exists")]
     public ExistsValue? Exists { get; init; }
 }
-
-

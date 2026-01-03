@@ -11,13 +11,13 @@ namespace GitLabSharp;
 /// A string or array of strings containing shell commands to execute.
 /// </summary>
 [CollectionBuilder(typeof(ScalarOrSequenceBuilder), "Create")]
-public sealed record ScalarOrSequence<T> : IYamlConvertible
-    , IEnumerable<T>
+public sealed record ScalarOrSequence<T> : IYamlConvertible, IEnumerable<T>
 {
     /// <summary>
     /// A string or array of strings containing shell commands to execute.
     /// </summary>
     public T? Scalar { get; }
+
     /// <summary>
     /// A string or array of strings containing shell commands to execute.
     /// </summary>
@@ -35,9 +35,11 @@ public sealed record ScalarOrSequence<T> : IYamlConvertible
 
     public static implicit operator ScalarOrSequence<T>(T value) => new(value);
 
-    public static implicit operator ScalarOrSequence<T>(T[] values) => new((IReadOnlyList<T>)values);
+    public static implicit operator ScalarOrSequence<T>(T[] values) =>
+        new((IReadOnlyList<T>)values);
 
-    public static implicit operator ScalarOrSequence<T>(List<T> values) => new((IReadOnlyList<T>)values);
+    public static implicit operator ScalarOrSequence<T>(List<T> values) =>
+        new((IReadOnlyList<T>)values);
 
     public void Write(IEmitter emitter, ObjectSerializer serializer)
     {
@@ -76,12 +78,14 @@ public sealed record ScalarOrSequence<T> : IYamlConvertible
 /// <summary>
 /// The name of the image, including the registry path if needed.
 /// </summary>
-public sealed record StringOrMap<T> : IYamlConvertible where T : class
+public sealed record StringOrMap<T> : IYamlConvertible
+    where T : class
 {
     /// <summary>
     /// The name of the image, including the registry path if needed.
     /// </summary>
     public string? Value { get; }
+
     /// <summary>
     /// Use `image` to specify a Docker image that the job runs in.
     /// </summary>
@@ -121,12 +125,14 @@ public sealed record StringOrMap<T> : IYamlConvertible where T : class
 /// <summary>
 /// Use `allow_failure` to determine whether a pipeline should continue running when a job fails.
 /// </summary>
-public sealed record BoolOrMap<T> : IYamlConvertible where T : class
+public sealed record BoolOrMap<T> : IYamlConvertible
+    where T : class
 {
     /// <summary>
     /// Use `allow_failure` to determine whether a pipeline should continue running when a job fails.
     /// </summary>
     public bool? Bool { get; }
+
     /// <summary>
     /// Use `allow_failure` to determine whether a pipeline should continue running when a job fails.
     /// </summary>
@@ -166,12 +172,14 @@ public sealed record BoolOrMap<T> : IYamlConvertible where T : class
 /// <summary>
 /// Use `retry` to configure how many times a job is retried if it fails.
 /// </summary>
-public sealed record IntOrMap<T> : IYamlConvertible where T : class
+public sealed record IntOrMap<T> : IYamlConvertible
+    where T : class
 {
     /// <summary>
     /// Use `retry` to configure how many times a job is retried if it fails.
     /// </summary>
     public int? Value { get; }
+
     /// <summary>
     /// Use `retry` to configure how many times a job is retried if it fails.
     /// </summary>
@@ -212,13 +220,13 @@ public sealed record IntOrMap<T> : IYamlConvertible where T : class
 /// Use `cache` to specify a list of files and directories to cache between jobs.
 /// </summary>
 [CollectionBuilder(typeof(CacheOrList), "Create")]
-public sealed record CacheOrList : IYamlConvertible
-    , IEnumerable<CacheConfig>
+public sealed record CacheOrList : IYamlConvertible, IEnumerable<CacheConfig>
 {
     /// <summary>
     /// Use `cache` to specify a list of files and directories to cache between jobs.
     /// </summary>
     public CacheConfig? Single { get; }
+
     /// <summary>
     /// Use `cache` to specify a list of files and directories to cache between jobs.
     /// </summary>
@@ -236,12 +244,14 @@ public sealed record CacheOrList : IYamlConvertible
 
     public static implicit operator CacheOrList(CacheConfig single) => new(single);
 
-    public static implicit operator CacheOrList(List<CacheConfig> many) => new((IReadOnlyList<CacheConfig>)many);
+    public static implicit operator CacheOrList(List<CacheConfig> many) =>
+        new((IReadOnlyList<CacheConfig>)many);
 
-    public static implicit operator CacheOrList(CacheConfig[] many) => new((IReadOnlyList<CacheConfig>)many);
+    public static implicit operator CacheOrList(CacheConfig[] many) =>
+        new((IReadOnlyList<CacheConfig>)many);
 
-    public static CacheOrList Create(ReadOnlySpan<CacheConfig> values)
-        => new((IReadOnlyList<CacheConfig>)values.ToArray());
+    public static CacheOrList Create(ReadOnlySpan<CacheConfig> values) =>
+        new((IReadOnlyList<CacheConfig>)values.ToArray());
 
     public void Write(IEmitter emitter, ObjectSerializer serializer)
     {
@@ -290,25 +300,29 @@ public sealed record InputValue : IYamlConvertible
         String,
         Integer,
         Float,
-        Bool
+        Bool,
     }
 
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
     public InputValueKind Kind { get; }
+
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
     public string? StringValue { get; }
+
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
     public long? IntegerValue { get; }
+
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
     public double? FloatValue { get; }
+
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
@@ -391,33 +405,39 @@ public sealed record YamlValue : IYamlConvertible
         Float,
         Bool,
         Sequence,
-        Mapping
+        Mapping,
     }
 
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
     public YamlValueKind Kind { get; }
+
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
     public string? StringValue { get; }
+
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
     public long? IntegerValue { get; }
+
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
     public double? FloatValue { get; }
+
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
     public bool? BoolValue { get; }
+
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
     public IReadOnlyList<YamlValue>? SequenceValue { get; }
+
     /// <summary>
     /// Supported values: A string, numeric value, or boolean.
     /// </summary>
@@ -469,9 +489,11 @@ public sealed record YamlValue : IYamlConvertible
 
     public static implicit operator YamlValue(bool value) => new(value);
 
-    public static implicit operator YamlValue(List<YamlValue> value) => new((IReadOnlyList<YamlValue>)value);
+    public static implicit operator YamlValue(List<YamlValue> value) =>
+        new((IReadOnlyList<YamlValue>)value);
 
-    public static implicit operator YamlValue(Dictionary<string, YamlValue> value) => new((IReadOnlyDictionary<string, YamlValue>)value);
+    public static implicit operator YamlValue(Dictionary<string, YamlValue> value) =>
+        new((IReadOnlyDictionary<string, YamlValue>)value);
 
     public void Write(IEmitter emitter, ObjectSerializer serializer)
     {
@@ -509,6 +531,6 @@ public sealed record YamlValue : IYamlConvertible
 
 public static class ScalarOrSequenceBuilder
 {
-    public static ScalarOrSequence<T> Create<T>(ReadOnlySpan<T> values)
-        => new((IReadOnlyList<T>)values.ToArray());
+    public static ScalarOrSequence<T> Create<T>(ReadOnlySpan<T> values) =>
+        new((IReadOnlyList<T>)values.ToArray());
 }

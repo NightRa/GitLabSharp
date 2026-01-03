@@ -65,13 +65,13 @@ public sealed record Rule
 /// Use `rules:changes` to specify when to add a job to a pipeline by checking for changes to files.
 /// </summary>
 [CollectionBuilder(typeof(ChangesValue), "Create")]
-public sealed record ChangesValue : IYamlConvertible
-    , IEnumerable<string>
+public sealed record ChangesValue : IYamlConvertible, IEnumerable<string>
 {
     /// <summary>
     /// Use `rules:changes` to specify that a job only be added to a pipeline when specific files are changed, and use `rules:changes:paths` to specify the files.
     /// </summary>
     public IReadOnlyList<string>? Paths { get; }
+
     /// <summary>
     /// Use `rules:changes` to specify when to add a job to a pipeline by checking for changes to files.
     /// </summary>
@@ -87,14 +87,16 @@ public sealed record ChangesValue : IYamlConvertible
         Config = config;
     }
 
-    public static implicit operator ChangesValue(List<string> paths) => new((IReadOnlyList<string>)paths);
+    public static implicit operator ChangesValue(List<string> paths) =>
+        new((IReadOnlyList<string>)paths);
 
-    public static implicit operator ChangesValue(string[] paths) => new((IReadOnlyList<string>)paths);
+    public static implicit operator ChangesValue(string[] paths) =>
+        new((IReadOnlyList<string>)paths);
 
     public static implicit operator ChangesValue(ChangesConfig config) => new(config);
 
-    public static ChangesValue Create(ReadOnlySpan<string> paths)
-        => new((IReadOnlyList<string>)paths.ToArray());
+    public static ChangesValue Create(ReadOnlySpan<string> paths) =>
+        new((IReadOnlyList<string>)paths.ToArray());
 
     public void Write(IEmitter emitter, ObjectSerializer serializer)
     {
@@ -152,13 +154,13 @@ public sealed record ChangesConfig
 /// Use `exists` to run a job when certain files or directories exist in the repository.
 /// </summary>
 [CollectionBuilder(typeof(ExistsValue), "Create")]
-public sealed record ExistsValue : IYamlConvertible
-    , IEnumerable<string>
+public sealed record ExistsValue : IYamlConvertible, IEnumerable<string>
 {
     /// <summary>
     /// Use `exists` to run a job when certain files or directories exist in the repository.
     /// </summary>
     public IReadOnlyList<string>? Paths { get; }
+
     /// <summary>
     /// Use `exists` to run a job when certain files or directories exist in the repository.
     /// </summary>
@@ -174,14 +176,16 @@ public sealed record ExistsValue : IYamlConvertible
         Config = config;
     }
 
-    public static implicit operator ExistsValue(List<string> paths) => new((IReadOnlyList<string>)paths);
+    public static implicit operator ExistsValue(List<string> paths) =>
+        new((IReadOnlyList<string>)paths);
 
-    public static implicit operator ExistsValue(string[] paths) => new((IReadOnlyList<string>)paths);
+    public static implicit operator ExistsValue(string[] paths) =>
+        new((IReadOnlyList<string>)paths);
 
     public static implicit operator ExistsValue(ExistsConfig config) => new(config);
 
-    public static ExistsValue Create(ReadOnlySpan<string> paths)
-        => new((IReadOnlyList<string>)paths.ToArray());
+    public static ExistsValue Create(ReadOnlySpan<string> paths) =>
+        new((IReadOnlyList<string>)paths.ToArray());
 
     public void Write(IEmitter emitter, ObjectSerializer serializer)
     {
@@ -240,5 +244,3 @@ public sealed record ExistsConfig
     [YamlMember(Alias = "ref")]
     public string? Ref { get; init; }
 }
-
-

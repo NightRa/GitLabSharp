@@ -13,6 +13,7 @@ public sealed record VariableValue : IYamlConvertible
     /// Use the `value` keyword to define a pipeline-level (default) variable's value.
     /// </summary>
     public string? Value { get; }
+
     /// <summary>
     /// Variables defined in a top-level `variables` section act as default variables for all jobs.
     /// </summary>

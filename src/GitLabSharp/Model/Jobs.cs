@@ -267,6 +267,7 @@ public sealed record BoolOrList<T> : IYamlConvertible, IEnumerable<T>
     /// Use `inherit:default` to control the inheritance of default keywords.
     /// </summary>
     public bool? Bool { get; }
+
     /// <summary>
     /// Use `inherit:variables` to control the inheritance of default variables keywords.
     /// </summary>
@@ -288,7 +289,10 @@ public sealed record BoolOrList<T> : IYamlConvertible, IEnumerable<T>
 
     public static implicit operator BoolOrList<T>(List<T> values) => new((IReadOnlyList<T>)values);
 
-    public void Write(YamlDotNet.Core.IEmitter emitter, YamlDotNet.Serialization.ObjectSerializer serializer)
+    public void Write(
+        YamlDotNet.Core.IEmitter emitter,
+        YamlDotNet.Serialization.ObjectSerializer serializer
+    )
     {
         if (List is not null)
         {
@@ -299,7 +303,11 @@ public sealed record BoolOrList<T> : IYamlConvertible, IEnumerable<T>
         serializer(Bool);
     }
 
-    public void Read(YamlDotNet.Core.IParser parser, System.Type expectedType, YamlDotNet.Serialization.ObjectDeserializer nestedObjectDeserializer)
+    public void Read(
+        YamlDotNet.Core.IParser parser,
+        System.Type expectedType,
+        YamlDotNet.Serialization.ObjectDeserializer nestedObjectDeserializer
+    )
     {
         throw new System.NotSupportedException("Deserialization is not supported for BoolOrList.");
     }
@@ -319,8 +327,8 @@ public sealed record BoolOrList<T> : IYamlConvertible, IEnumerable<T>
 
 public static class BoolOrListBuilder
 {
-    public static BoolOrList<T> Create<T>(ReadOnlySpan<T> values)
-        => new((IReadOnlyList<T>)values.ToArray());
+    public static BoolOrList<T> Create<T>(ReadOnlySpan<T> values) =>
+        new((IReadOnlyList<T>)values.ToArray());
 }
 
 /// <summary>
@@ -358,5 +366,3 @@ public sealed record RunStep
     [YamlMember(Alias = "inputs")]
     public IReadOnlyDictionary<string, InputValue>? Inputs { get; init; }
 }
-
-
