@@ -27,6 +27,31 @@ public sealed record Pipeline : IYamlConvertible
     public IncludeValue? Include { get; init; }
 
     /// <summary>
+    /// Default image for jobs that do not define one.
+    /// </summary>
+    public StringOrMap<ImageConfig>? Image { get; init; }
+
+    /// <summary>
+    /// Default services for jobs that do not define any.
+    /// </summary>
+    public IReadOnlyList<Service>? Services { get; init; }
+
+    /// <summary>
+    /// Default commands to run before job scripts.
+    /// </summary>
+    public ScalarOrSequence<string>? BeforeScript { get; init; }
+
+    /// <summary>
+    /// Default commands to run after job scripts.
+    /// </summary>
+    public ScalarOrSequence<string>? AfterScript { get; init; }
+
+    /// <summary>
+    /// Default cache configuration.
+    /// </summary>
+    public CacheOrList? Cache { get; init; }
+
+    /// <summary>
     /// The names and order of the pipeline stages.
     /// </summary>
     public IReadOnlyList<ScalarOrSequence<string>>? Stages { get; init; }
@@ -52,6 +77,11 @@ public sealed record Pipeline : IYamlConvertible
 
         WriteIfNotNull(emitter, serializer, "default", Default);
         WriteIfNotNull(emitter, serializer, "include", Include);
+        WriteIfNotNull(emitter, serializer, "image", Image);
+        WriteIfNotNull(emitter, serializer, "services", Services);
+        WriteIfNotNull(emitter, serializer, "before_script", BeforeScript);
+        WriteIfNotNull(emitter, serializer, "after_script", AfterScript);
+        WriteIfNotNull(emitter, serializer, "cache", Cache);
         WriteIfNotNull(emitter, serializer, "stages", Stages);
         WriteIfNotNull(emitter, serializer, "variables", Variables);
         WriteIfNotNull(emitter, serializer, "workflow", Workflow);
