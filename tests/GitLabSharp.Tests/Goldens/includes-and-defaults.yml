@@ -1,0 +1,12 @@
+﻿default:
+  image: ruby:3.0
+  retry: 2
+include:
+- local: .gitlab-ci.production.yml
+- project: my-group/my-project
+  file:
+  - /templates/.builds.yml
+  - /templates/.tests.yml
+  ref: main
+rspec:
+  script: bundle exec rspec

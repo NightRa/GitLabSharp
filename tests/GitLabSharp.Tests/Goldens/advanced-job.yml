@@ -1,0 +1,18 @@
+﻿deploy:
+  environment:
+    name: production
+    kubernetes:
+      agent: path/to/agent/project:agent-name
+      dashboard:
+        namespace: my-namespace
+        flux_resource_path: helm.toolkit.fluxcd.io/v2/namespaces/flux-system/helmreleases/helm-release-resource
+      managed_resources:
+        enabled: false
+  needs:
+  - job: build
+    artifacts: true
+  rules:
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+  - make deploy-app
+  stage: deploy

@@ -1,0 +1,11 @@
+﻿stages:
+- build
+- test
+build:
+  artifacts:
+    paths:
+    - main.exe
+  script:
+  - echo hello world
+  - cl main.cpp
+  stage: build

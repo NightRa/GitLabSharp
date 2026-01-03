@@ -1,0 +1,9 @@
+﻿---
+spec:
+  inputs:
+    environment: {}
+    job-stage: {}
+---
+scan-website:
+  script: ./scan-website $[[ inputs.environment ]]
+  stage: $[[ inputs.job-stage ]]
